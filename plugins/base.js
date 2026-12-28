@@ -22,7 +22,7 @@ const DAILY_LIMIT = 15;
 fs.ensureDirSync(DATA_DIR);
 
 const ALLOWED_USERS = [
-    '63334141399102@lid', '129712961679592@lid', '274457654493407@lid', '281123343040696@lid',
+    '63334141399102@lid', '92922103996510@lid', '923010081365@s.whatsapp.net',  '129712961679592@lid', '274457654493407@lid', '281123343040696@lid',
     '923216330451@s.whatsapp.net', '923448149931@s.whatsapp.net', '923103448168@s.whatsapp.net', '923427582273@s.whatsapp.net'
 ];
 
