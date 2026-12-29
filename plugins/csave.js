@@ -1,5 +1,10 @@
+import { fileURLToPath } from 'url';
+import path from 'path';
 import { cmd } from '../command.js';
 import { lidToPhone } from '../lib/functions.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 function getTargetJid(m, text) {
     let users = m.mentionedJid && m.mentionedJid[0] ? m.mentionedJid[0] : m.quoted ? m.quoted.sender : null;
@@ -25,7 +30,7 @@ cmd({
     react: "💾",
     category: "owner",
     use: ".savec 923001234567 | Name",
-    filename: import.meta.url
+    filename: __filename
 },
 async (conn, mek, m, { from, text, reply, isCreator }) => {
     try {
@@ -35,7 +40,11 @@ async (conn, mek, m, { from, text, reply, isCreator }) => {
         const rawText = String(text || '').trim();
         const name = (rawText.includes('|')
             ? rawText.split('|')[1]?.trim()
-            : (rawText.replace(/[^0-9]/g, '').length >= 7 ? '' : rawText)) || jid.split('@')[0];
+            : (rawText.replace(/[^0-9]/g, '').length >= 7 ? '' : rawText))
+            || m.quoted?.pushName
+            || conn.contacts?.[jid]?.notify
+            || conn.contacts?.[jid]?.name
+            || jid.split('@')[0];
         const [check] = await conn.onWhatsApp(jid).catch(() => []);
         if (!check) return reply("❌ This number is not on WhatsApp.");
         await conn.addOrEditContact(check.jid, {
@@ -56,7 +65,7 @@ cmd({
     react: "🗑️",
     category: "owner",
     use: ".delc 923001234567",
-    filename: import.meta.url
+    filename: __filename
 },
 async (conn, mek, m, { from, text, reply, isCreator }) => {
     try {
